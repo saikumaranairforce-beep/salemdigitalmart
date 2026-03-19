@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Salem Digital Mart — Your City's Marketplace</title>
+
+<!-- ── PWA ──────────────────────────────────────────────────────── -->
+<link rel="manifest" href="manifest.json"/>
+<meta name="theme-color" content="#E8620A"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="SalemMart"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"/>
+<!-- ── END PWA ────────────────────────────────────────────────── -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ── RESET & BASE ─────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --saffron:#E8620A;
+  --saffron-light:#FF8C42;
+  --saffron-pale:#FFF4ED;
+  --teal:#0D7A7A;
+  --teal-light:#12A5A5;
+  --teal-pale:#E6F7F7;
+  --gold:#C9960C;
+  --gold-pale:#FEF9E7;
+  --ink:#1A1209;
+  --ink-soft:#3D2E1E;
+  --muted:#7A6E64;
+  --border:#EAE0D6;
+  --bg:#FDFAF7;
+  --white:#FFFFFF;
+  --card-shadow:0 2px 12px rgba(26,18,9,.08),0 1px 3px rgba(26,18,9,.05);
+  --card-hover:0 12px 40px rgba(26,18,9,.14),0 4px 12px rgba(232,98,10,.1);
+  --radius:14px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+}
+
+/* ── SCROLLBAR ───────────────────────────────────────────────── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--border)}
+::-webkit-scrollbar-thumb{background:var(--saffron);border-radius:3px}
+
+/* ── HEADER ──────────────────────────────────────────────────── */
+header{
+  background:var(--ink);
+  padding:0 2rem;
+  position:sticky;
+  top:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:62px;
+  border-bottom:3px solid var(--saffron);
+}
+.logo{
+  font-family:'Playfair Display',serif;
+  color:var(--white);
+  font-size:1.35rem;
+  font-weight:900;
+  letter-spacing:-.5px;
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+}
+.logo span{color:var(--saffron)}
+.logo-dot{
+  width:8px;height:8px;
+  background:var(--saffron);
+  border-radius:50%;
+  display:inline-block;
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.7}}
+.header-right{
+  display:flex;align-items:center;gap:1.2rem;
+}
+.header-tag{
+  font-size:.75rem;color:rgba(255,255,255,.5);
+  letter-spacing:.5px;text-transform:uppercase;
+}
+.list-btn{
+  background:var(--saffron);
+  color:var(--white);
+  border:none;
+  padding:.45rem 1.1rem;
+  border-radius:6px;
+  font-family:'DM Sans',sans-serif;
+  font-size:.8rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .2s;
+}
+.list-btn:hover{background:var(--saffron-light)}
+
+/* ── HERO ────────────────────────────────────────────────────── */
+.hero{
+  background: linear-gradient(135deg, var(--ink) 0%, #2D1A0A 50%, #0D3535 100%);
+  padding:4rem 2rem 3.5rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 70% at 80% 30%, rgba(232,98,10,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 15% 70%, rgba(13,122,122,.2) 0%, transparent 55%);
+  pointer-events:none;
+}
+.hero-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr auto;
+  align-items:center;gap:2rem;
+  position:relative;z-index:1;
+}
+.hero-eyebrow{
+  font-size:.75rem;
+  color:var(--saffron-light);
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-weight:500;
+  margin-bottom:.75rem;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3.4rem);
+  font-weight:900;
+  color:var(--white);
+  line-height:1.1;
+  margin-bottom:1rem;
+}
+.hero h1 em{
+  font-style:normal;
+  color:var(--saffron);
+  position:relative;
+}
+.hero-desc{
+  color:rgba(255,255,255,.65);
+  font-size:1rem;
+  line-height:1.7;
+  max-width:560px;
+  margin-bottom:1.8rem;
+}
+.hero-stats{
+  display:flex;gap:2rem;flex-wrap:wrap;
+}
+.stat{
+  display:flex;flex-direction:column;
+}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;font-weight:700;
+  color:var(--saffron-light);
+  line-height:1;
+}
+.stat-label{
+  font-size:.72rem;color:rgba(255,255,255,.45);
+  text-transform:uppercase;letter-spacing:.5px;margin-top:.2rem;
+}
+.hero-badge{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:16px;
+  padding:1.5rem 2rem;
+  text-align:center;
+  backdrop-filter:blur(10px);
+  flex-shrink:0;
+}
+.hero-badge .big-icon{font-size:3rem;display:block;margin-bottom:.5rem}
+.hero-badge p{color:rgba(255,255,255,.7);font-size:.85rem;line-height:1.5}
+.hero-badge strong{color:var(--saffron-light)}
+
+/* ── OFFERS TICKER ───────────────────────────────────────────── */
+.offers-bar{
+  background:var(--gold-pale);
+  border-bottom:2px solid var(--gold);
+  padding:.6rem 2rem;
+}
+.offers-inner{
+  max-width:1200px;margin:0 auto;
+  display:flex;align-items:center;gap:1rem;
+}
+.offers-label{
+  background:var(--gold);
+  color:var(--white);
+  font-size:.7rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:1px;
+  padding:.25rem .7rem;
+  border-radius:4px;
+  flex-shrink:0;
+}
+.offers-scroll{
+  overflow:hidden;flex:1;
+  position:relative;
+}
+.offers-track{
+  display:flex;gap:3rem;
+  animation:ticker 22s linear infinite;
+  white-space:nowrap;
+}
+.offers-track:hover{animation-play-state:paused}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.offer-item{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.82rem;color:var(--ink-soft);
+}
+.offer-item .oi{font-size:1rem}
+.offer-item strong{color:var(--saffron)}
+.offer-exp{
+  font-size:.7rem;color:var(--muted);
+  margin-left:.25rem;
+}
+
+/* ── MAIN CONTENT ────────────────────────────────────────────── */
+.container{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+
+/* ── SEARCH + FILTER BAR ─────────────────────────────────────── */
+.search-section{
+  padding:2.2rem 0 1rem;
+  position:sticky;
+  top:62px;
+  z-index:50;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+}
+.search-row{
+  display:flex;gap:.75rem;align-items:center;
+  margin-bottom:1rem;
+}
+.search-wrap{
+  flex:1;
+  position:relative;
+}
+.search-wrap input{
+  width:100%;
+  padding:.75rem 1.2rem .75rem 3rem;
+  border:2px solid var(--border);
+  border-radius:10px;
+  font-family:'DM Sans',sans-serif;
+  font-size:.95rem;
+  background:var(--white);
+  color:var(--ink);
+  outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.search-wrap input:focus{
+  border-color:var(--saffron);
+  box-shadow:0 0 0 3px rgba(232,98,10,.1);
+}
+.search-wrap input::placeholder{color:var(--muted)}
+.search-icon{
+  position:absolute;left:1rem;top:50%;transform:translateY(-50%);
+  font-size:1.1rem;pointer-events:none;
+}
+.search-btn{
+  background:var(--saffron);
+  color:var(--white);
+  border:none;
+  padding:.75rem 1.8rem;
+  border-radius:10px;
+  font-family:'DM Sans',sans-serif;
+  font-size:.9rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .2s,transform .15s;
+  white-space:nowrap;
+}
+.search-btn:hover{background:var(--saffron-light);transform:translateY(-1px)}
+.search-btn:active{transform:translateY(0)}
+
+/* Category pills */
+.pills-row{
+  display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;
+}
+.pills-label{
+  font-size:.78rem;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.5px;
+  margin-right:.3rem;flex-shrink:0;
+}
+.pill{
+  padding:.35rem .9rem;
+  border-radius:20px;
+  border:1.5px solid var(--border);
+  background:var(--white);
+  color:var(--ink-soft);
+  font-size:.8rem;
+  font-weight:500;
+  cursor:pointer;
+  transition:all .18s;
+}
+.pill:hover{border-color:var(--saffron);color:var(--saffron)}
+.pill.active{
+  background:var(--saffron);
+  border-color:var(--saffron);
+  color:var(--white);
+}
+.pill-event{--c:var(--teal)}
+.pill-event.active{background:var(--teal);border-color:var(--teal)}
+.pill-event:hover{border-color:var(--teal);color:var(--teal)}
+
+/* ── SECTION HEADING ─────────────────────────────────────────── */
+.section-header{
+  display:flex;align-items:baseline;gap:1rem;
+  padding:2.2rem 0 1.2rem;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.55rem;font-weight:700;
+  color:var(--ink);
+}
+.section-count{
+  font-size:.8rem;color:var(--muted);
+  background:var(--border);
+  padding:.2rem .65rem;border-radius:20px;
+}
+.section-line{
+  flex:1;height:1px;background:var(--border);
+}
+
+/* ── EVENTS GRID ─────────────────────────────────────────────── */
+.events-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.25rem;
+  margin-bottom:1rem;
+}
+.event-card{
+  background:var(--white);
+  border:1.5px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.4rem;
+  position:relative;
+  overflow:hidden;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+  cursor:pointer;
+}
+.event-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--teal),var(--teal-light));
+}
+.event-card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--card-hover);
+  border-color:var(--teal-light);
+}
+.event-top{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:.8rem}
+.event-icon{font-size:2rem;flex-shrink:0;line-height:1}
+.event-cat{
+  font-size:.7rem;font-weight:600;
+  color:var(--teal);background:var(--teal-pale);
+  padding:.2rem .6rem;border-radius:4px;
+  text-transform:uppercase;letter-spacing:.5px;
+  margin-bottom:.3rem;display:inline-block;
+}
+.event-name{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:700;color:var(--ink);
+  line-height:1.3;
+}
+.event-meta{margin-bottom:.6rem}
+.event-date,.event-loc{
+  font-size:.8rem;color:var(--muted);
+  display:flex;align-items:center;gap:.3rem;
+  margin-top:.3rem;
+}
+.event-desc{font-size:.83rem;color:var(--ink-soft);line-height:1.6;margin-bottom:.9rem}
+.event-entry{
+  display:inline-block;
+  background:var(--teal-pale);
+  color:var(--teal);
+  font-size:.75rem;font-weight:600;
+  padding:.3rem .8rem;border-radius:5px;
+  margin-bottom:.7rem;
+}
+.event-contact{
+  display:flex;gap:.6rem;
+}
+.btn-sm{
+  flex:1;
+  padding:.45rem;
+  border-radius:7px;
+  border:none;
+  font-size:.75rem;font-weight:600;
+  cursor:pointer;
+  transition:all .18s;
+  font-family:'DM Sans',sans-serif;
+}
+.btn-call{background:#f0f4ff;color:#3355cc}
+.btn-call:hover{background:#3355cc;color:var(--white)}
+.btn-wa{background:#e7f9ef;color:#128c2e}
+.btn-wa:hover{background:#128c2e;color:var(--white)}
+
+/* ── LISTINGS GRID ───────────────────────────────────────────── */
+.listings-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.25rem;
+  margin-bottom:2rem;
+}
+
+/* ── LISTING CARD ────────────────────────────────────────────── */
+.card{
+  background:var(--white);
+  border:1.5px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+  cursor:pointer;
+  display:flex;flex-direction:column;
+  animation:fadeUp .4s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:var(--card-hover);
+  border-color:var(--saffron);
+}
+.card-top{
+  padding:1.4rem 1.4rem .9rem;
+  display:flex;align-items:flex-start;gap:.9rem;
+}
+.card-icon-wrap{
+  width:52px;height:52px;
+  border-radius:12px;
+  background:var(--saffron-pale);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.7rem;
+  flex-shrink:0;
+}
+.card-icon-wrap.service{background:var(--teal-pale)}
+.card-head{flex:1;min-width:0}
+.card-badges{display:flex;gap:.4rem;margin-bottom:.35rem;flex-wrap:wrap}
+.cat-badge{
+  font-size:.68rem;font-weight:600;
+  color:var(--saffron);background:var(--saffron-pale);
+  padding:.18rem .55rem;border-radius:4px;
+  text-transform:uppercase;letter-spacing:.3px;
+}
+.cat-badge.service{color:var(--teal);background:var(--teal-pale)}
+.type-badge{
+  font-size:.65rem;font-weight:700;
+  padding:.18rem .5rem;border-radius:4px;
+  text-transform:uppercase;letter-spacing:.3px;
+}
+.type-product{background:#fff0e0;color:#c05e00}
+.type-service{background:#e0f2f0;color:#0a6060}
+.quality-badge{
+  font-size:.65rem;font-weight:700;
+  padding:.18rem .5rem;border-radius:4px;
+  color:var(--white);
+}
+.q-top-rated{background:#8b5cf6}
+.q-verified{background:var(--teal)}
+.q-popular{background:var(--saffron)}
+.q-new{background:#16a34a}
+.q-trusted{background:#1d4ed8}
+.card-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.02rem;font-weight:700;color:var(--ink);
+  line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.card-body{padding:0 1.4rem .9rem;flex:1}
+.card-desc{
+  font-size:.83rem;color:var(--ink-soft);
+  line-height:1.65;margin-bottom:.85rem;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.card-meta{display:flex;flex-direction:column;gap:.35rem}
+.meta-row{display:flex;align-items:center;gap:.4rem;font-size:.78rem}
+.meta-icon{font-size:.85rem;flex-shrink:0}
+.meta-label{color:var(--muted)}
+.meta-val{color:var(--ink-soft);font-weight:500}
+.meta-price{color:var(--saffron);font-weight:600}
+.rating-stars{color:#f59e0b;font-size:.8rem}
+.rating-num{color:var(--muted);font-size:.75rem;margin-left:.2rem}
+.card-actions{
+  padding:.9rem 1.4rem 1.2rem;
+  display:flex;gap:.6rem;
+  border-top:1px solid var(--border);
+}
+.btn-call-main{
+  flex:1;padding:.6rem;
+  background:#f0f4ff;color:#3355cc;
+  border:none;border-radius:8px;
+  font-family:'DM Sans',sans-serif;
+  font-size:.8rem;font-weight:600;
+  cursor:pointer;transition:all .18s;
+}
+.btn-call-main:hover{background:#3355cc;color:var(--white)}
+.btn-wa-main{
+  flex:1;padding:.6rem;
+  background:#e7f9ef;color:#128c2e;
+  border:none;border-radius:8px;
+  font-family:'DM Sans',sans-serif;
+  font-size:.8rem;font-weight:600;
+  cursor:pointer;transition:all .18s;
+}
+.btn-wa-main:hover{background:#128c2e;color:var(--white)}
+
+/* ── LOAD MORE ───────────────────────────────────────────────── */
+.load-more-wrap{
+  text-align:center;padding:1rem 0 2.5rem;
+}
+.load-more-btn{
+  background:transparent;
+  border:2px solid var(--saffron);
+  color:var(--saffron);
+  padding:.75rem 2.5rem;
+  border-radius:10px;
+  font-family:'DM Sans',sans-serif;
+  font-size:.9rem;font-weight:600;
+  cursor:pointer;
+  transition:all .2s;
+}
+.load-more-btn:hover{background:var(--saffron);color:var(--white)}
+
+/* ── EMPTY STATE ─────────────────────────────────────────────── */
+.empty-state{
+  text-align:center;
+  padding:4rem 1rem;
+  color:var(--muted);
+}
+.empty-icon{font-size:3.5rem;display:block;margin-bottom:1rem}
+.empty-state h3{font-size:1.1rem;color:var(--ink-soft);margin-bottom:.4rem}
+.empty-state p{font-size:.88rem}
+
+/* ── FOOTER ──────────────────────────────────────────────────── */
+footer{
+  background:var(--ink);
+  color:rgba(255,255,255,.6);
+  padding:3rem 2rem 1.5rem;
+  margin-top:2rem;
+}
+.footer-inner{
+  max-width:1200px;margin:0 auto;
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr;
+  gap:3rem;margin-bottom:2.5rem;
+}
+.footer-brand .logo{font-size:1.2rem;margin-bottom:.8rem}
+.footer-brand p{font-size:.85rem;line-height:1.7;max-width:280px}
+.footer-col h4{
+  color:var(--white);font-size:.85rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:1px;
+  margin-bottom:.9rem;
+}
+.footer-col ul{list-style:none}
+.footer-col ul li{
+  font-size:.82rem;margin-bottom:.5rem;
+}
+.footer-col ul li a{
+  color:rgba(255,255,255,.5);text-decoration:none;
+  transition:color .18s;
+}
+.footer-col ul li a:hover{color:var(--saffron-light)}
+.footer-divider{height:1px;background:rgba(255,255,255,.1);margin-bottom:1.2rem}
+.footer-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:.78rem;flex-wrap:wrap;gap:.5rem;
+}
+.footer-bottom strong{color:var(--saffron-light)}
+.footer-badges{display:flex;gap:.6rem}
+.f-badge{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+  padding:.25rem .7rem;border-radius:4px;
+  font-size:.7rem;color:rgba(255,255,255,.4);
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────── */
+@media(max-width:900px){
+  .listings-grid,.events-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-badge{display:none}
+}
+@media(max-width:600px){
+  .listings-grid,.events-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .search-row{flex-wrap:wrap}
+  .search-btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ──────────────────────────────────────────────────── -->
+<header>
+  <div class="logo">
+    <span class="logo-dot"></span>
+    <span>Salem</span> Digital Mart
+  </div>
+  <div class="header-right">
+    <span class="header-tag">🏙️ Salem, Tamil Nadu</span>
+    <button class="list-btn" onclick="alert('List your business — coming soon!')">+ List Business</button>
+  </div>
+</header>
+
+<!-- ── HERO ────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="hero-eyebrow">✦ Salem's No.1 Local Directory</p>
+      <h1>Discover the Best of<br/><em>Salem City</em></h1>
+      <p class="hero-desc">
+        Your one-stop destination for local products, trusted services, exciting events
+        and daily deals — all from right here in Salem. Supporting our city's businesses, one click at a time.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num" id="statListings">12</span>
+          <span class="stat-label">Listings</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="statEvents">3</span>
+          <span class="stat-label">Events</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="statOffers">3</span>
+          <span class="stat-label">Live Offers</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">Free</span>
+          <span class="stat-label">Always</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <span class="big-icon">🏛️</span>
+      <p>Salem — <strong>Smart City</strong><br/>2nd Tier, Tamil Nadu<br/>Pop. ~1 Million</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── OFFERS BAR ───────────────────────────────────────────────── -->
+<div class="offers-bar">
+  <div class="offers-inner">
+    <span class="offers-label">🔥 Offers Today</span>
+    <div class="offers-scroll">
+      <div class="offers-track" id="offersTrack"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── MAIN ────────────────────────────────────────────────────── -->
+<main>
+  <div class="container">
+
+    <!-- SEARCH + FILTER -->
+    <div class="search-section">
+      <div class="search-row">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search businesses, services, categories…" oninput="handleSearch()"/>
+        </div>
+        <button class="search-btn" onclick="handleSearch()">Search</button>
+        <button class="search-btn" style="background:var(--muted)" onclick="clearSearch()">Clear</button>
+      </div>
+      <div class="pills-row">
+        <span class="pills-label">Filter:</span>
+        <div id="pillsContainer"></div>
+      </div>
+    </div>
+
+    <!-- EVENTS SECTION -->
+    <div id="eventsSection">
+      <div class="section-header">
+        <h2 class="section-title">📅 Upcoming Events</h2>
+        <span class="section-count" id="eventsCount"></span>
+        <div class="section-line"></div>
+      </div>
+      <div class="events-grid" id="eventsGrid"></div>
+    </div>
+
+    <!-- LISTINGS SECTION -->
+    <div id="listingsSection">
+      <div class="section-header">
+        <h2 class="section-title">🏪 Products & Services</h2>
+        <span class="section-count" id="listingsCount"></span>
+        <div class="section-line"></div>
+      </div>
+      <div class="listings-grid" id="listingsGrid"></div>
+      <div class="load-more-wrap" id="loadMoreWrap">
+        <button class="load-more-btn" onclick="loadMore()">Load More Listings</button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ── FOOTER ──────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-dot"></span>
+          <span>Salem</span> Digital Mart
+        </div>
+        <p>Connecting Salem's businesses with its people. From Bazaar Street to Suramangalam — every business deserves to be found.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#">All Products</a></li>
+          <li><a href="#">All Services</a></li>
+          <li><a href="#">Events</a></li>
+          <li><a href="#">Today's Offers</a></li>
+          <li><a href="#">Top Rated</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Salem Areas</h4>
+        <ul>
+          <li><a href="#">Bazaar Street</a></li>
+          <li><a href="#">Shevapet</a></li>
+          <li><a href="#">Fairlands</a></li>
+          <li><a href="#">Ammapet</a></li>
+          <li><a href="#">Suramangalam</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <div>
+        ©️ 2026 Salem Digital Mart — Powered by <strong>PKDigitalAI</strong> &nbsp;|&nbsp;
+        Made with ❤️ for Salem
+      </div>
+      <div class="footer-badges">
+        <span class="f-badge">Salem Smart City</span>
+        <span class="f-badge">Tamil Nadu</span>
+        <span class="f-badge">PKDigitalAI</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── DATA & STATE ──────────────────────────────────────────────────────────
+let allData = null;
+let visibleCount = 10;
+let activeCategory = 'All';
+let searchQuery = '';
+let filteredListings = [];
+
+// ── FETCH DATA ────────────────────────────────────────────────────────────
+async function loadData() {
+  try {
+    const res = await fetch('data.json');
+    allData = await res.json();
+  } catch(e) {
+    // Inline fallback data if file not found
+    allData = {"offers":[{"id":"o1","business":"Sri Lakshmi Silks","offer":"Flat 30% OFF on all Kanjivaram sarees this week!","icon":"🎁","expires":"31 Mar 2026"},{"id":"o2","business":"Salem Steel Furniture","offer":"Buy 2 chairs, get 1 FREE — limited stock!","icon":"🛋️","expires":"25 Mar 2026"},{"id":"o3","business":"Fresh Farm Organics","offer":"Free delivery on orders above ₹500 today only","icon":"🚚","expires":"18 Mar 2026"}],"listings":[{"id":1,"name":"Sri Lakshmi Silks","type":"product","category":"Fashion","icon":"👗","description":"Premium Kanjivaram silk sarees, dress materials and ethnic wear. Trusted by Salem families for 3 generations.","price":"₹1,200 – ₹45,000","location":"Bazaar Street, Salem","phone":"9876543210","whatsapp":"9876543210","rating":4.8,"badge":"Top Rated"},{"id":2,"name":"Ravi Plumbing Works","type":"service","category":"Home Services","icon":"🔧","description":"Emergency plumbing, pipe fitting, bathroom renovation. Available 24/7 across Salem city.","price":"₹300 onwards","location":"Suramangalam, Salem","phone":"9765432109","whatsapp":"9765432109","rating":4.5,"badge":"Verified"},{"id":3,"name":"Salem Steel Furniture","type":"product","category":"Furniture","icon":"🪑","description":"Custom steel and wooden furniture for home, office and hotel. Wholesale and retail available.","price":"₹2,500 – ₹80,000","location":"Four Roads, Salem","phone":"9654321098","whatsapp":"9654321098","rating":3.6,"badge":"Popular"},{"id":4,"name":"BrightMinds Tuition Centre","type":"service","category":"Education","icon":"📚","description":"Classes 6–12 coaching for Maths, Science and English. Small batches, experienced faculty.","price":"₹800/month","location":"Shevapet, Salem","phone":"9543210987","whatsapp":"9543210987","rating":4.9,"badge":"Top Rated"},{"id":5,"name":"Fresh Farm Organics","type":"product","category":"Food & Grocery","icon":"🥦","description":"Fresh organic vegetables and fruits delivered to your doorstep daily from local farms near Salem.","price":"₹50 – ₹500","location":"Hasthampatti, Salem","phone":"9432109876","whatsapp":"9432109876","rating":4.7,"badge":"New"},{"id":6,"name":"Senthil Auto Garage","type":"service","category":"Automotive","icon":"🚗","description":"Full car servicing, denting, painting and AC repair. Authorised for Maruti, Hyundai and Tata vehicles.","price":"₹500 – ₹15,000","location":"Omalur Road, Salem","phone":"9321098765","whatsapp":"9321098765","rating":4.4,"badge":"Verified"},{"id":7,"name":"Pixel Perfect Studio","type":"service","category":"Digital Services","icon":"💻","description":"Website design, social media marketing, logo design and video editing for Salem businesses.","price":"₹3,000 – ₹50,000","location":"Junction Main Road, Salem","phone":"9210987654","whatsapp":"9210987654","rating":4.8,"badge":"Top Rated"},{"id":8,"name":"Salem Sweets & Bakery","type":"product","category":"Food & Grocery","icon":"🍰","description":"Traditional Salem sweets, custom cakes, and bakery items. Home delivery available. Bulk orders welcome.","price":"₹100 – ₹3,000","location":"Ammapet, Salem","phone":"9109876543","whatsapp":"9109876543","rating":4.6,"badge":"Popular"},{"id":9,"name":"GreenLeaf Nursery","type":"product","category":"Plants & Garden","icon":"🌿","description":"Indoor plants, outdoor saplings, pots, fertilisers and garden tools. Expert advice free of charge.","price":"₹50 – ₹5,000","location":"Kondalampatti, Salem","phone":"9098765432","whatsapp":"9098765432","rating":4.5,"badge":"New"},{"id":10,"name":"CoolBreeze AC Services","type":"service","category":"Home Services","icon":"❄️","description":"AC installation, repair, gas refill and AMC contracts. All brands serviced. Same-day service available.","price":"₹400 – ₹8,000","location":"Fairlands, Salem","phone":"8987654321","whatsapp":"8987654321","rating":4.7,"badge":"Verified"},{"id":11,"name":"Meena Medical Store","type":"product","category":"Healthcare","icon":"💊","description":"All branded and generic medicines, surgical items, health supplements and baby care products.","price":"As labelled","location":"Gugai, Salem","phone":"8876543210","whatsapp":"8876543210","rating":4.8,"badge":"Trusted"},{"id":12,"name":"Raja Photo & Video","type":"service","category":"Photography","icon":"📸","description":"Wedding, birthday and corporate photography and videography. Drone shoots available. Albums and reels.","price":"₹5,000 – ₹1,50,000","location":"Alagapuram, Salem","phone":"8765432109","whatsapp":"8765432109","rating":4.9,"badge":"Top Rated"}],"events":[{"id":"e1","name":"Salem Trade Fair 2026","icon":"🎪","category":"Trade & Commerce","date":"April 5–10, 2026","location":"Salem Collectorate Grounds","description":"Annual trade fair featuring 200+ stalls from across Tamil Nadu. Products, food, cultural events and live music.","entry":"Free Entry","phone":"9988776655"},{"id":"e2","name":"Digital Skill Workshop","icon":"🖥️","category":"Education","date":"March 25, 2026","location":"Salem Smart City Hub, Fairlands","description":"One-day free workshop on digital marketing, e-commerce and AI tools for Salem entrepreneurs and students.","entry":"Free — Register Now","phone":"9876001122"},{"id":"e3","name":"Farmers Market Salem","icon":"🌾","category":"Food & Agriculture","date":"Every Sunday, 7 AM – 12 PM","location":"Muthamil Nagar Park, Salem","description":"Weekly farmers market with fresh vegetables, organic produce, homemade foods and handmade crafts.","entry":"Open to All","phone":"9765112233"}]};
+  }
+  init();
+}
+
+function init() {
+  renderOffers();
+  buildPills();
+  applyFilters();
+  renderEvents(allData.events);
+  document.getElementById('statListings').textContent = allData.listings.length + '+';
+  document.getElementById('statEvents').textContent = allData.events.length;
+  document.getElementById('statOffers').textContent = allData.offers.length;
+}
+
+// ── OFFERS TICKER ─────────────────────────────────────────────────────────
+function renderOffers() {
+  const track = document.getElementById('offersTrack');
+  const offers = [...allData.offers, ...allData.offers]; // duplicate for seamless loop
+  track.innerHTML = offers.map(o =>
+    `<span class="offer-item"><span class="oi">${o.icon}</span>
+     <strong>${o.business}:</strong> ${o.offer}
+     <span class="offer-exp">Expires: ${o.expires}</span></span>`
+  ).join('');
+}
+
+// ── CATEGORY PILLS ────────────────────────────────────────────────────────
+function buildPills() {
+  const cats = ['All', ...new Set(allData.listings.map(l => l.category)), 'Events'];
+  const types = ['All Types', 'product', 'service'];
+  const container = document.getElementById('pillsContainer');
+  container.innerHTML = cats.map(c => {
+    const isEvent = c === 'Events';
+    const isActive = c === activeCategory;
+    return `<button class="pill ${isEvent?'pill-event':''} ${isActive?'active':''}"
+      onclick="setCategory('${c}')">${c}</button>`;
+  }).join('');
+}
+
+function setCategory(cat) {
+  activeCategory = cat;
+  visibleCount = 10;
+  buildPills();
+  applyFilters();
+  // Toggle events section
+  const evSec = document.getElementById('eventsSection');
+  if (cat === 'Events') {
+    evSec.style.display = 'block';
+    document.getElementById('listingsSection').style.display = 'none';
+    renderEvents(allData.events);
+  } else if (cat === 'All') {
+    evSec.style.display = 'block';
+    document.getElementById('listingsSection').style.display = 'block';
+    renderEvents(allData.events);
+  } else {
+    evSec.style.display = 'none';
+    document.getElementById('listingsSection').style.display = 'block';
+  }
+}
+
+// ── SEARCH ────────────────────────────────────────────────────────────────
+function handleSearch() {
+  searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+  visibleCount = 10;
+  applyFilters();
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  searchQuery = '';
+  activeCategory = 'All';
+  buildPills();
+  visibleCount = 10;
+  applyFilters();
+  document.getElementById('eventsSection').style.display = 'block';
+  document.getElementById('listingsSection').style.display = 'block';
+  renderEvents(allData.events);
+}
+
+// ── FILTER LOGIC ──────────────────────────────────────────────────────────
+function applyFilters() {
+  let data = [...allData.listings];
+  if (activeCategory !== 'All' && activeCategory !== 'Events') {
+    data = data.filter(l => l.category === activeCategory);
+  }
+  if (searchQuery) {
+    data = data.filter(l =>
+      l.name.toLowerCase().includes(searchQuery) ||
+      l.category.toLowerCase().includes(searchQuery) ||
+      l.description.toLowerCase().includes(searchQuery) ||
+      l.location.toLowerCase().includes(searchQuery) ||
+      l.type.toLowerCase().includes(searchQuery)
+    );
+  }
+  filteredListings = data;
+  renderListings();
+}
+
+// ── RENDER LISTINGS ───────────────────────────────────────────────────────
+function stars(rating) {
+  const full = Math.floor(rating);
+  const half = rating % 1 >= 0.5;
+  return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(5 - full - (half?1:0));
+}
+
+function badgeClass(badge) {
+  const map = {'Top Rated':'q-top-rated','Verified':'q-verified',
+    'Popular':'q-popular','New':'q-new','Trusted':'q-trusted'};
+  return map[badge] || 'q-verified';
+}
+
+function renderListings() {
+  const grid = document.getElementById('listingsGrid');
+  const countEl = document.getElementById('listingsCount');
+  const loadWrap = document.getElementById('loadMoreWrap');
+  const slice = filteredListings.slice(0, visibleCount);
+
+  countEl.textContent = `${filteredListings.length} listings`;
+
+  if (filteredListings.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+      <span class="empty-icon">🔍</span>
+      <h3>No results found</h3>
+      <p>Try a different search term or category</p>
+    </div>`;
+    loadWrap.style.display = 'none';
+    return;
+  }
+
+  grid.innerHTML = slice.map((l, i) => `
+    <div class="card" style="animation-delay:${(i%3)*0.07}s">
+      <div class="card-top">
+        <div class="card-icon-wrap ${l.type==='service'?'service':''}">${l.icon}</div>
+        <div class="card-head">
+          <div class="card-badges">
+            <span class="cat-badge ${l.type==='service'?'service':''}">${l.category}</span>
+            <span class="type-badge type-${l.type}">${l.type}</span>
+            <span class="quality-badge ${badgeClass(l.badge)}">${l.badge}</span>
+          </div>
+          <div class="card-name" title="${l.name}">${l.name}</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">${l.description}</p>
+        <div class="card-meta">
+          <div class="meta-row">
+            <span class="meta-icon">💰</span>
+            <span class="meta-price">${l.price}</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-icon">📍</span>
+            <span class="meta-val">${l.location}</span>
+          </div>
+          <div class="meta-row">
+            <span class="rating-stars">${stars(l.rating)}</span>
+            <span class="rating-num">${l.rating}/5</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-call-main" onclick="event.stopPropagation();window.location='tel:${l.phone}'">📞 Call</button>
+        <button class="btn-wa-main" onclick="event.stopPropagation();window.open('https://wa.me/91${l.whatsapp}?text=Hi, I found you on Salem Digital Mart!')">💬 WhatsApp</button>
+      </div>
+    </div>
+  `).join('');
+
+  loadWrap.style.display = visibleCount >= filteredListings.length ? 'none' : 'block';
+}
+
+// ── LOAD MORE ─────────────────────────────────────────────────────────────
+function loadMore() {
+  visibleCount += 6;
+  renderListings();
+  window.scrollBy({top: 300, behavior:'smooth'});
+}
+
+// ── RENDER EVENTS ─────────────────────────────────────────────────────────
+function renderEvents(events) {
+  const grid = document.getElementById('eventsGrid');
+  const countEl = document.getElementById('eventsCount');
+  let evs = events;
+  if (searchQuery) {
+    evs = events.filter(e =>
+      e.name.toLowerCase().includes(searchQuery) ||
+      e.category.toLowerCase().includes(searchQuery) ||
+      e.description.toLowerCase().includes(searchQuery) ||
+      e.location.toLowerCase().includes(searchQuery)
+    );
+  }
+  countEl.textContent = `${evs.length} events`;
+  if (evs.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+      <span class="empty-icon">📅</span><h3>No events found</h3></div>`;
+    return;
+  }
+  grid.innerHTML = evs.map(e => `
+    <div class="event-card">
+      <div class="event-top">
+        <span class="event-icon">${e.icon}</span>
+        <div>
+          <span class="event-cat">${e.category}</span>
+          <div class="event-name">${e.name}</div>
+        </div>
+      </div>
+      <div class="event-meta">
+        <div class="event-date">📅 ${e.date}</div>
+        <div class="event-loc">📍 ${e.location}</div>
+      </div>
+      <p class="event-desc">${e.description}</p>
+      <span class="event-entry">🎟️ ${e.entry}</span>
+      <div class="event-contact">
+        <button class="btn-sm btn-call" onclick="window.location='tel:${e.phone}'">📞 Call</button>
+        <button class="btn-sm btn-wa" onclick="window.open('https://wa.me/91${e.phone}?text=Enquiry about ${encodeURIComponent(e.name)}')">💬 WhatsApp</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── BOOT ──────────────────────────────────────────────────────────────────
+loadData();
+
+// ── PWA: Register Service Worker ──────────────────────────────────────────
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('SW registered:', reg.scope))
+      .catch(err => console.log('SW registration failed:', err));
+  });
+}
+</script>
+</body>
+</html>

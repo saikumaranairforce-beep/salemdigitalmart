@@ -1,0 +1,230 @@
+{
+  "offers": [
+    {
+      "id": "o1",
+      "business": "Sri Lakshmi Silks",
+      "offer": "Flat 30% OFF on all Kanjivaram sarees this week!",
+      "icon": "🎁",
+      "expires": "31 Mar 2026"
+    },
+    {
+      "id": "o2",
+      "business": "Salem Steel Furniture",
+      "offer": "Buy 2 chairs, get 1 FREE — limited stock!",
+      "icon": "🛋️",
+      "expires": "25 Mar 2026"
+    },
+    {
+      "id": "o3",
+      "business": "Fresh Farm Organics",
+      "offer": "Free delivery on orders above ₹500 today only",
+      "icon": "🚚",
+      "expires": "18 Mar 2026"
+    }
+  ],
+  "listings": [
+    {
+      "id": 1,
+      "name": "Sri Lakshmi Silks",
+      "type": "product",
+      "category": "Fashion",
+      "icon": "👗",
+      "description": "Premium Kanjivaram silk sarees, dress materials and ethnic wear. Trusted by Salem families for 3 generations.",
+      "price": "₹1,200 – ₹45,000",
+      "location": "Bazaar Street, Salem",
+      "phone": "9876543210",
+      "whatsapp": "9876543210",
+      "rating": 4.8,
+      "badge": "Top Rated"
+    },
+    {
+      "id": 2,
+      "name": "Ravi Plumbing Works",
+      "type": "service",
+      "category": "Home Services",
+      "icon": "🔧",
+      "description": "Emergency plumbing, pipe fitting, bathroom renovation. Available 24/7 across Salem city.",
+      "price": "₹300 onwards",
+      "location": "Suramangalam, Salem",
+      "phone": "9765432109",
+      "whatsapp": "9765432109",
+      "rating": 4.5,
+      "badge": "Verified"
+    },
+    {
+      "id": 3,
+      "name": "Salem Steel Furniture",
+      "type": "product",
+      "category": "Furniture",
+      "icon": "🪑",
+      "description": "Custom steel and wooden furniture for home, office and hotel. Wholesale and retail available.",
+      "price": "₹2,500 – ₹80,000",
+      "location": "Four Roads, Salem",
+      "phone": "9654321098",
+      "whatsapp": "9654321098",
+      "rating": 4.6,
+      "badge": "Popular"
+    },
+    {
+      "id": 4,
+      "name": "BrightMinds Tuition Centre",
+      "type": "service",
+      "category": "Education",
+      "icon": "📚",
+      "description": "Classes 6–12 coaching for Maths, Science and English. Small batches, experienced faculty.",
+      "price": "₹800/month",
+      "location": "Shevapet, Salem",
+      "phone": "9543210987",
+      "whatsapp": "9543210987",
+      "rating": 4.9,
+      "badge": "Top Rated"
+    },
+    {
+      "id": 5,
+      "name": "Fresh Farm Organics",
+      "type": "product",
+      "category": "Food & Grocery",
+      "icon": "🥦",
+      "description": "Fresh organic vegetables and fruits delivered to your doorstep daily from local farms near Salem.",
+      "price": "₹50 – ₹500",
+      "location": "Hasthampatti, Salem",
+      "phone": "9432109876",
+      "whatsapp": "9432109876",
+      "rating": 4.7,
+      "badge": "New"
+    },
+    {
+      "id": 6,
+      "name": "Senthil Auto Garage",
+      "type": "service",
+      "category": "Automotive",
+      "icon": "🚗",
+      "description": "Full car servicing, denting, painting and AC repair. Authorised for Maruti, Hyundai and Tata vehicles.",
+      "price": "₹500 – ₹15,000",
+      "location": "Omalur Road, Salem",
+      "phone": "9321098765",
+      "whatsapp": "9321098765",
+      "rating": 4.4,
+      "badge": "Verified"
+    },
+    {
+      "id": 7,
+      "name": "Pixel Perfect Studio",
+      "type": "service",
+      "category": "Digital Services",
+      "icon": "💻",
+      "description": "Website design, social media marketing, logo design and video editing for Salem businesses.",
+      "price": "₹3,000 – ₹50,000",
+      "location": "Junction Main Road, Salem",
+      "phone": "9210987654",
+      "whatsapp": "9210987654",
+      "rating": 4.8,
+      "badge": "Top Rated"
+    },
+    {
+      "id": 8,
+      "name": "Salem Sweets & Bakery",
+      "type": "product",
+      "category": "Food & Grocery",
+      "icon": "🍰",
+      "description": "Traditional Salem sweets, custom cakes, and bakery items. Home delivery available. Bulk orders welcome.",
+      "price": "₹100 – ₹3,000",
+      "location": "Ammapet, Salem",
+      "phone": "9109876543",
+      "whatsapp": "9109876543",
+      "rating": 4.6,
+      "badge": "Popular"
+    },
+    {
+      "id": 9,
+      "name": "GreenLeaf Nursery",
+      "type": "product",
+      "category": "Plants & Garden",
+      "icon": "🌿",
+      "description": "Indoor plants, outdoor saplings, pots, fertilisers and garden tools. Expert advice free of charge.",
+      "price": "₹50 – ₹5,000",
+      "location": "Kondalampatti, Salem",
+      "phone": "9098765432",
+      "whatsapp": "9098765432",
+      "rating": 4.5,
+      "badge": "New"
+    },
+    {
+      "id": 10,
+      "name": "CoolBreeze AC Services",
+      "type": "service",
+      "category": "Home Services",
+      "icon": "❄️",
+      "description": "AC installation, repair, gas refill and AMC contracts. All brands serviced. Same-day service available.",
+      "price": "₹400 – ₹8,000",
+      "location": "Fairlands, Salem",
+      "phone": "8987654321",
+      "whatsapp": "8987654321",
+      "rating": 4.7,
+      "badge": "Verified"
+    },
+    {
+      "id": 11,
+      "name": "Meena Medical Store",
+      "type": "product",
+      "category": "Healthcare",
+      "icon": "💊",
+      "description": "All branded and generic medicines, surgical items, health supplements and baby care products.",
+      "price": "As labelled",
+      "location": "Gugai, Salem",
+      "phone": "8876543210",
+      "whatsapp": "8876543210",
+      "rating": 4.8,
+      "badge": "Trusted"
+    },
+    {
+      "id": 12,
+      "name": "Raja Photo & Video",
+      "type": "service",
+      "category": "Photography",
+      "icon": "📸",
+      "description": "Wedding, birthday and corporate photography and videography. Drone shoots available. Albums and reels.",
+      "price": "₹5,000 – ₹1,50,000",
+      "location": "Alagapuram, Salem",
+      "phone": "8765432109",
+      "whatsapp": "8765432109",
+      "rating": 4.9,
+      "badge": "Top Rated"
+    }
+  ],
+  "events": [
+    {
+      "id": "e1",
+      "name": "Salem Trade Fair 2026",
+      "icon": "🎪",
+      "category": "Trade & Commerce",
+      "date": "April 5–10, 2026",
+      "location": "Salem Collectorate Grounds",
+      "description": "Annual trade fair featuring 200+ stalls from across Tamil Nadu. Products, food, cultural events and live music.",
+      "entry": "Free Entry",
+      "phone": "9988776655"
+    },
+    {
+      "id": "e2",
+      "name": "Digital Skill Workshop",
+      "icon": "🖥️",
+      "category": "Education",
+      "date": "March 25, 2026",
+      "location": "Salem Smart City Hub, Fairlands",
+      "description": "One-day free workshop on digital marketing, e-commerce and AI tools for Salem entrepreneurs and students.",
+      "entry": "Free — Register Now",
+      "phone": "9876001122"
+    },
+    {
+      "id": "e3",
+      "name": "Farmers Market Salem",
+      "icon": "🌾",
+      "category": "Food & Agriculture",
+      "date": "Every Sunday, 7 AM – 12 PM",
+      "location": "Muthamil Nagar Park, Salem",
+      "description": "Weekly farmers market with fresh vegetables, organic produce, homemade foods and handmade crafts.",
+      "entry": "Open to All",
+      "phone": "9765112233"
+    }
+  ]
+}
